@@ -29,4 +29,10 @@ public class SimpleCalculatorTest {
 		SimpleCalculator calc = new SimpleCalculator();
 		assertEquals(calc.divide(20, 5), 4);
 	}
+	
+	@Test
+	public void testDivideByZero() {
+		SimpleCalculator calc = new SimpleCalculator();
+		assertThrows(ArithmeticException.class, () -> calc.divide(1, 0));
+	}
 }
